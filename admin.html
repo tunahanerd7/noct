@@ -893,7 +893,7 @@ function viewUsers(m) {
   const row = (u, p = {}) => {
     userCache[u.id] = u;
     const tr = el(`<table><tr class="click"><td><div class="who-cell">${avatar(u)}<div><b>@${esc(u.username || "?")}</b><div class="muted" style="font-size:12px">${esc((u.interests || []).slice(0, 3).join(" · "))}</div></div></div></td>
-      <td>${fmtDay(u.joinDate)}</td><td>${ago(p.lastSeenAt || p.lastActiveAt)}</td><td>${(u.friends || []).length}</td><td>${u.checkInCount || 0}</td><td>${u.noctScore || 0}</td>
+      <td>${fmtDay(u.joinDate)}</td><td>${ago(p.lastSeenAt || p.lastActiveAt)}</td><td>${(u.friendCount ?? (u.friends || []).length)}</td><td>${u.checkInCount || 0}</td><td>${u.noctScore || 0}</td>
       <td>${S.bannedSet.has(u.id) ? `<span class="chip bad">Askıda</span>` : ""}${u.isEmailVerified === false ? `<span class="chip warn">E-posta yok</span>` : ""}${p.currentVenueId ? `<span class="chip ok">Mekânda</span>` : ""}</td></tr></table>`).querySelector("tr");
     tr.onclick = () => openUser(u.id);
     return tr;
@@ -938,7 +938,7 @@ function openUser(uid) {
       </div></div>
       ${u.bio ? `<p style="margin:12px 0 0">${esc(u.bio)}</p>` : ""}
       <div class="grid3" style="margin-top:12px">
-        ${statBox("Arkadaş", (u.friends || []).length)}${statBox("Check-in", u.checkInCount || 0)}${statBox("Puan", u.noctScore || 0)}
+        ${statBox("Arkadaş", (u.friendCount ?? (u.friends || []).length))}${statBox("Check-in", u.checkInCount || 0)}${statBox("Puan", u.noctScore || 0)}
       </div>
       <div class="kv">
         ${(u.interests || []).length ? `<b>İlgi alanları</b><span>${u.interests.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</span>` : ""}
